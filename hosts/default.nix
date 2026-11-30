@@ -55,7 +55,7 @@ let
 
       extraSpecialArgs = {
         inherit inputs username isWSL;
-        inherit (inputs) wdc buds-watcher;
+        inherit (inputs) wdc buds-watcher claude-desktop;
       };
 
       modules = modules ++ [

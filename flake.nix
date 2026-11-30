@@ -20,6 +20,10 @@
     };
 
     nix-claude-code.url = "github:ryoppippi/nix-claude-code";
+    claude-desktop = {
+      url = "github:aaddrick/claude-desktop-debian";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
 
     nix-darwin = {
       url = "github:nix-darwin/nix-darwin";

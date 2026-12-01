@@ -1,10 +1,6 @@
 { pkgs, ... }:
 let
-  customVivaldi = pkgs.vivaldi.overrideAttrs (oldAttrs: {
-    dontWrapQtApps = false;
-    dontPatchELF = true;
-    nativeBuildInputs = oldAttrs.nativeBuildInputs ++ [ pkgs.kdePackages.wrapQtAppsHook ];
-  });
+  customVivaldi = import ./vivaldi.nix pkgs;
 in
 {
   programs = {

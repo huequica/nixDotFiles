@@ -11,6 +11,10 @@
     enable = true;
     onActivation.cleanup = "uninstall";
 
+    taps = [
+      "omacom/mac"
+    ];
+
     brews = [
       "xcodegen"
       "cliclick"
@@ -27,6 +31,8 @@
       "zed"
       "microsoft-teams"
       "obs"
+      # macOS と並べて Omarchy をインストール・削除するためのインストーラー
+      "omacom/mac/omarchy"
     ];
   };
 }

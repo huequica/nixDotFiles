@@ -56,6 +56,13 @@ let
           --prefix LD_LIBRARY_PATH : ${libbluray-mmbd}/lib \
           --set MAKEMKVCON ${makemkv}/bin/makemkvcon
       done
+      # vlc.desktop の Exec / TryExec は元の vlc を絶対パスで指しているため、
+      # そのままだとランチャーから起動したときにラッパーを経由しない
+      desktop=$out/share/applications/vlc.desktop
+      if [ -L "$desktop" ]; then
+        rm "$desktop"
+        sed "s|${pkgs.vlc}/bin/vlc|$out/bin/vlc|g" ${pkgs.vlc}/share/applications/vlc.desktop > "$desktop"
+      fi
     '';
   };
 in

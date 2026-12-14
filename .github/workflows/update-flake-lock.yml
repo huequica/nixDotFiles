@@ -1,0 +1,57 @@
+name: Update flake.lock
+
+on:
+  schedule:
+    # 毎週月曜 10:00 JST (= 01:00 UTC)
+    - cron: "0 1 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: update-flake-lock
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: cachix/install-nix-action@v31
+        with:
+          github_access_token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Update flake inputs
+        run: |
+          cp flake.lock "$RUNNER_TEMP/flake.lock.old"
+          nix flake update 2>&1 | tee "$RUNNER_TEMP/flake-update.log"
+
+      - name: Summarize changes
+        run: |
+          {
+            echo "\`nix flake update\` による定期更新です。"
+            echo
+            .github/scripts/flake-lock-diff.sh "$RUNNER_TEMP/flake.lock.old" flake.lock
+            echo
+            echo "<details>"
+            echo "<summary>nix flake update のログ (間接依存を含む)</summary>"
+            echo
+            echo '```'
+            cat "$RUNNER_TEMP/flake-update.log"
+            echo '```'
+            echo
+            echo "</details>"
+          } > "$RUNNER_TEMP/pr-body.md"
+          cat "$RUNNER_TEMP/pr-body.md" >> "$GITHUB_STEP_SUMMARY"
+
+      - uses: peter-evans/create-pull-request@v7
+        with:
+          branch: update-flake-lock
+          delete-branch: true
+          commit-message: Update flake.lock
+          title: Update flake.lock
+          body-path: ${{ runner.temp }}/pr-body.md
+          add-paths: flake.lock

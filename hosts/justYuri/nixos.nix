@@ -19,6 +19,9 @@
   boot.loader.systemd-boot.enable = true;
   boot.loader.efi.canTouchEfiVariables = true;
 
+  # makemkv が光学ドライブを /dev/sg* 経由で扱うために必要
+  boot.kernelModules = [ "sg" ];
+
   programs.fish.enable = true;
   users.users."${username}" = {
     isNormalUser = true;
@@ -29,6 +32,7 @@
       "audio"
       "video"
       "docker"
+      "cdrom"
     ];
   };
 

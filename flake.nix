@@ -75,7 +75,7 @@
             nixfmt
           ];
           scripts = [
-            (pkgs.writeScriptBin "update-input" ''
+            (pkgs.writeShellScriptBin "update-input" ''
               nix flake lock --override-input "$1" "$2"
             '')
           ];
@@ -92,7 +92,7 @@
           formatters = with pkgs; [
             nixfmt
           ];
-          format = pkgs.writeScriptBin "format" ''
+          format = pkgs.writeShellScriptBin "format" ''
             PATH=$PATH:${pkgs.lib.makeBinPath formatters}
             ${pkgs.treefmt}/bin/treefmt --config-file ${./treefmt.toml}
           '';

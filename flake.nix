@@ -67,6 +67,24 @@
       darwinConfigurations = (import ./hosts inputs).darwin;
       homeConfigurations = (import ./hosts inputs).home-manager;
 
+      devShells = forAllSystems (
+        system:
+        let
+          pkgs = inputs.nixpkgs.legacyPackages.${system};
+          formatters = with pkgs; [
+            nixfmt
+          ];
+          scripts = [
+            (pkgs.writeShellScriptBin "update-input" ''
+              nix flake lock --override-input "$1" "$2"
+            '')
+          ];
+        in
+        {
+          default = pkgs.mkShell { packages = ([ pkgs.nh ]) ++ formatters ++ scripts; };
+        }
+      );
+
       formatter = forAllSystems (
         system:
         let
@@ -74,7 +92,7 @@
           formatters = with pkgs; [
             nixfmt
           ];
-          format = pkgs.writeScriptBin "format" ''
+          format = pkgs.writeShellScriptBin "format" ''
             PATH=$PATH:${pkgs.lib.makeBinPath formatters}
             ${pkgs.treefmt}/bin/treefmt --config-file ${./treefmt.toml}
           '';

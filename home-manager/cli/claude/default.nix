@@ -5,4 +5,6 @@
     package = pkgs.claude-code;
     context = ./GLOBAL.md;
   };
+
+  home.file.".claude/characters".source = ./characters;
 }

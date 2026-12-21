@@ -1,0 +1,14 @@
+version: 2
+updates:
+  # flake inputs は update-flake-lock.yml で更新するので、ここでは GitHub Actions だけを対象にする
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+      time: "10:30"
+      timezone: Asia/Tokyo
+    groups:
+      github-actions:
+        patterns:
+          - "*"

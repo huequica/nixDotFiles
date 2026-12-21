@@ -27,7 +27,10 @@
 
   # usbmon: for capturing USB traffic (e.g. reverse-engineering the INZONE
   # Buds USB receiver protocol) via `sudo modprobe usbmon` + tshark.
-  boot.kernelModules = [ "usbmon" ];
+  boot.kernelModules = [
+    "usbmon"
+    "sg"
+  ];
   environment.systemPackages = [
     pkgs.wireshark-cli # provides tshark
     pkgs.usbutils # provides lsusb
@@ -54,6 +57,7 @@
       "wheel"
       "docker"
       "input"
+      "cdrom"
     ];
   };
 

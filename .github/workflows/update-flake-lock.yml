@@ -2,8 +2,8 @@ name: Update flake.lock
 
 on:
   schedule:
-    # 毎週月曜 10:00 JST (= 01:00 UTC)
-    - cron: "0 1 * * 1"
+    # 毎週月曜 10:17 JST (= 01:17 UTC)。毎時 0 分は混雑で実行が取りこぼされやすいのでずらしている
+    - cron: "17 1 * * 1"
   workflow_dispatch:
 
 permissions:

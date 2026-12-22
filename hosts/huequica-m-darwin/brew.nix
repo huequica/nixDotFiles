@@ -31,6 +31,7 @@
       "zed"
       "microsoft-teams"
       "obs"
+      "claude"
       # macOS と並べて Omarchy をインストール・削除するためのインストーラー
       "omacom/mac/omarchy"
     ];

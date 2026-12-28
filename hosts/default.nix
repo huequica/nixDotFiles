@@ -102,6 +102,12 @@ in
         ./huequica-m/nixos.nix
       ];
     };
+    lamy-nix = makeNixosSystem {
+      system = "x86_64-linux";
+      hostname = "lamy-nix";
+      username = "huequica";
+      modules = [ ./lamy-nix/nixos.nix ];
+    };
   };
 
   darwin = {
@@ -162,6 +168,18 @@ in
       modules = [
         ./huequica-m/home-manager.nix
         inputs.mousehop.homeManagerModules.default
+      ];
+    };
+
+    "huequica@lamy-nix" = makeHomeManagerConfiguration {
+      system = "x86_64-linux";
+      username = "huequica";
+      overlays = [
+        inputs.fenix.overlays.default
+        inputs.nix-claude-code.overlays.default
+      ];
+      modules = [
+        ./lamy-nix/home-manager.nix
       ];
     };
 

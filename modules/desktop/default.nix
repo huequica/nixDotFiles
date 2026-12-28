@@ -7,5 +7,6 @@
     ./vault.nix
     ./vm-viewer.nix
     ./steam.nix
+    ./network.nix
   ];
 }

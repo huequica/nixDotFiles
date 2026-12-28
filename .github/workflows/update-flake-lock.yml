@@ -2,8 +2,9 @@ name: Update flake.lock
 
 on:
   schedule:
+    # FIXME: schedule が動くかの検証用に毎時実行している。確認できたら "17 1 * * 1" に戻す
     # 毎時 0 分は混雑で実行が取りこぼされやすいのでずらしている
-    - cron: "17 1 * * 1"
+    - cron: "17 * * * *"
   workflow_dispatch:
 
 permissions:
